@@ -1,4 +1,4 @@
-# Diagnóstico MEI — v1.0.0
+# Diagnóstico MEI — v1.0.1
 
 Diagnóstico gratuito para Microempreendedores Individuais — Everton Sousa Contabilidade (CRC-PB 013847/O-6).
 
@@ -17,4 +17,5 @@ GitHub Pages (branch `main`, pasta raiz). Cada commit na `main` atualiza o site 
 
 ## Histórico
 
+- v1.0.1 (26/11/2026): não trata como "desenquadrado" o CNPJ que nunca foi MEI (a base pública repete a data de opção na exclusão).
 - v1.0.0 (26/11/2026): primeira versão — consulta de CNPJ (BrasilAPI), perguntas, consentimento LGPD, PDF timbrado, envio de lead para Google Sheets, botão de WhatsApp.

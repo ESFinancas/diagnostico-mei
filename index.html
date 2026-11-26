@@ -124,7 +124,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 16px 30px
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
-const VERSAO='1.0.0';
+const VERSAO='1.0.1';
 const CFG=window.DIAG_CONFIG||{};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -182,7 +182,7 @@ function calc(){const ativ=document.querySelector('[name=ativ]:checked').value,e
  const proj=meses?fat/Math.min(decorr,meses)*meses:fat;const p=L?fat/L:0,pp=L?proj/L:0;
  const st=p>1.2?'exc':p>1?'exc20':(p>=.8||pp>1)?'atencao':'ok';
  const das=reg(ANO).sm*.05+(ativ!=='servico'?1:0)+(ativ!=='comercio'?5:0);
- const mei=EMP.opcao_pelo_mei;const exclMei=EMP.data_exclusao_do_mei;const sit=(EMP.descricao_situacao_cadastral||'').toUpperCase();
+ const mei=EMP.opcao_pelo_mei;const exclMei=(EMP.data_exclusao_do_mei&&EMP.data_exclusao_do_mei!==EMP.data_opcao_pelo_mei)?EMP.data_exclusao_do_mei:null;const sit=(EMP.descricao_situacao_cadastral||'').toUpperCase();
  const pts=[];
  if(mei===false)pts.push(exclMei?`Este CNPJ foi desenquadrado do MEI em ${dBr(exclMei)}. Hoje ele recolhe como microempresa, com outras obrigações.`:'Este CNPJ não consta como optante pelo MEI na base pública.');
  if(sit&&sit!=='ATIVA')pts.push(`A situação cadastral está "${EMP.descricao_situacao_cadastral}". Um CNPJ que não está ativo precisa ser regularizado.`);
