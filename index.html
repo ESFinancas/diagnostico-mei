@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico MEI gratuito | Everton Sousa Contabilidade</title>
+<meta name="description" content="Descubra em 1 minuto se o seu MEI está em dia: limite de faturamento, DAS, declaração anual e as mudanças de 2027. Receba o diagnóstico em PDF.">
+<meta property="og:title" content="Diagnóstico MEI gratuito">
+<meta property="og:description" content="Seu MEI está perto do limite? Veja em 1 minuto e receba o PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a3a6b;--deep:#10264a;--pet:#0f4c5c;--gold:#b08d3c;--bg:#f5f7fb;--card:#fff;--ink:#0e1f36;--mute:#5a6a80;--line:#dbe2ec;
+--ok:#1f6f63;--warn:#8a6a12;--bad:#b23a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.j{text-align:justify;hyphens:auto}
+header{background:var(--navy);color:#fff;padding:18px max(5vw,18px) 64px}
+.marca{font-family:"DM Serif Display",serif;font-size:20px}.marca b{color:var(--gold);font-weight:400}
+.crc{font-size:13px;opacity:.75}
+.hero{max-width:640px;margin:26px auto 0}
+.hero h1{font-size:clamp(32px,7vw,46px)}.hero p{opacity:.9;margin:.6em 0 0}
+main{max-width:640px;margin:-44px auto 0;padding:0 16px 40px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 8px 30px rgba(16,38,74,.10);padding:clamp(18px,4vw,30px);margin-bottom:18px}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--gold)}
+label{display:block;font-weight:500;margin:14px 0 6px}
+.hint{font-size:14px;color:var(--mute);font-weight:400}
+input,select{width:100%;font:inherit;font-size:17px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:3px solid rgba(26,58,107,.35);border-color:var(--navy)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opts label{margin:0;border:1.5px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:400;min-height:50px}
+.opts input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--navy)}
+.opts label:has(input:checked){border-color:var(--navy);background:#eef2f9}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 22px;min-height:52px;cursor:pointer;background:var(--navy);color:#fff;width:100%;margin-top:20px}
+button.sec{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+button.wa{background:#1f6f63}
+button:disabled{opacity:.55;cursor:wait}
+.err{color:var(--bad);font-size:15px;min-height:1.4em;margin-top:8px}
+.emp{background:#eef2f9;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px}
+.emp b{display:block;font-size:17px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--navy)}
+.hp{position:absolute;left:-9999px}
+.res h2{font-size:30px}
+.meter{height:16px;background:#e6ebf3;border-radius:8px;position:relative;margin:14px 0 6px;overflow:hidden}
+.meter span{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.lim{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;border:1.5px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+ul.pts{padding-left:20px;margin:10px 0 0}ul.pts li{margin:6px 0}
+details{margin-top:8px;font-size:15px;color:var(--mute)}summary{cursor:pointer;color:var(--navy);font-weight:500;min-height:44px;display:flex;align-items:center}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 16px 30px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.meter span{transition:width .8s ease}}
+</style>
+</head>
+<body>
+<header>
+ <div class="marca">Everton Sousa <b>Contabilidade</b></div>
+ <div class="crc" id="crc"></div>
+ <div class="hero">
+  <h1>Seu MEI está em dia?</h1>
+  <p>Descubra em 1 minuto: limite de faturamento, DAS, declaração anual e o que muda em 2027. No final você baixa o diagnóstico em PDF.</p>
+ </div>
+</header>
+
+<main>
+ <form id="f" class="card" novalidate>
+  <div class="steps"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+
+  <section id="p1">
+   <h2>1. Seu CNPJ</h2>
+   <label for="cnpj">CNPJ do MEI</label>
+   <input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
+   <div id="emp"></div>
+   <div class="err" id="e1"></div>
+   <div id="manual" class="hide">
+    <label for="m-razao">Nome da empresa</label><input id="m-razao">
+    <label for="m-ab">Mês em que abriu o MEI</label><input id="m-ab" type="month">
+   </div>
+   <button type="button" id="b1">Continuar</button>
+  </section>
+
+  <section id="p2" class="hide">
+   <h2>2. Seu negócio</h2>
+   <label>O que você faz?</label>
+   <div class="opts">
+    <label><input type="radio" name="ativ" value="servico"> Presto serviço</label>
+    <label><input type="radio" name="ativ" value="comercio"> Vendo ou fabrico produtos</label>
+    <label><input type="radio" name="ativ" value="ambos"> Os dois</label>
+   </div>
+   <label for="fat">Quanto você faturou em <span class="ano"></span> até agora? <span class="hint">Valor aproximado, somando tudo que entrou.</span></label>
+   <input id="fat" inputmode="decimal" placeholder="Ex.: 45.000">
+   <label>Você tem funcionário registrado?</label>
+   <div class="opts"><label><input type="radio" name="emp" value="nao"> Não</label><label><input type="radio" name="emp" value="sim"> Sim</label></div>
+   <label>Você emite nota fiscal?</label>
+   <div class="opts"><label><input type="radio" name="nf" value="sempre"> Sempre</label><label><input type="radio" name="nf" value="as-vezes"> Às vezes</label><label><input type="radio" name="nf" value="nunca"> Nunca</label></div>
+   <div class="err" id="e2"></div>
+   <button type="button" id="b2">Continuar</button>
+   <button type="button" class="sec" data-volta="1">Voltar</button>
+  </section>
+
+  <section id="p3" class="hide">
+   <h2>3. Para onde enviamos?</h2>
+   <label for="nome">Seu nome</label><input id="nome" autocomplete="name">
+   <label for="wa">WhatsApp com DDD</label><input id="wa" inputmode="tel" autocomplete="tel" placeholder="(83) 99999-9999">
+   <label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email">
+   <input class="hp" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk"><input type="checkbox" id="lgpd"> <span>Autorizo o uso dos meus dados para gerar este diagnóstico e para receber contato do escritório sobre ele. Posso pedir a exclusão a qualquer momento.</span></label>
+   <details><summary>Como usamos seus dados</summary><p class="j">Usamos o CNPJ para consultar dados públicos da Receita Federal (via BrasilAPI) e as suas respostas para montar o diagnóstico. Nome, WhatsApp, e-mail e o resultado ficam guardados com o escritório para entrarmos em contato sobre o diagnóstico. Não vendemos nem compartilhamos seus dados. Para corrigir ou excluir, fale com a gente pelo WhatsApp ou e-mail do escritório (Lei 13.709/2018, LGPD).</p></details>
+   <div class="err" id="e3"></div>
+   <button type="button" id="b3">Ver meu diagnóstico</button>
+   <button type="button" class="sec" data-volta="2">Voltar</button>
+  </section>
+ </form>
+
+ <section id="res" class="card res hide" aria-live="polite"></section>
+</main>
+
+<footer><span id="rod"></span> · Diagnóstico MEI <span id="ver"></span><br>Diagnóstico informativo, baseado em dados públicos e nas suas respostas. Não substitui a análise de um contador.</footer>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const VERSAO='1.0.0';
+const CFG=window.DIAG_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dig=s=>String(s||'').replace(/\D/g,'');
+const brl=n=>(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=n=>Math.round(n*100)+'%';
+const fmtCnpj=d=>dig(d).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2}).*/,'$1.$2.$3/$4-$5');
+const dBr=s=>{if(!s)return'';const [y,m,d]=String(s).slice(0,10).split('-');return d?d+'/'+m+'/'+y:''};
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const hoje=new Date(),ANO=hoje.getFullYear(),MH=hoje.getMonth()+1;
+function cnpjOk(c){c=dig(c);if(c.length!==14||/^(\d)\1+$/.test(c))return false;const k=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return k(12)===+c[12]&&k(13)===+c[13]}
+
+// Regras (fontes: CGSN Perguntas e Respostas MEI; Decreto 12.797/2025; LC 238/2026)
+const REG={2025:{lim:81000,sm:1518},2026:{lim:81000,sm:1621},2027:{lim:110000,sm:1621},2028:{lim:140000,sm:1621}};
+const reg=y=>REG[y]||REG[2028];
+
+document.querySelectorAll('.ano').forEach(e=>e.textContent=ANO);
+$('#crc').textContent=CFG.CRC||'';$('#ver').textContent='v'+VERSAO;
+$('#rod').textContent=[CFG.ESCRITORIO,CFG.CRC,CFG.CIDADE].filter(Boolean).join(' · ');
+
+let EMP=null; // dados da BrasilAPI ou manuais
+const passo=n=>{[1,2,3].forEach(i=>{$('#p'+i).classList.toggle('hide',i!==n);$('#s'+i).classList.toggle('on',i<=n)});$('#f').scrollIntoView({behavior:'smooth',block:'start'})};
+document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=()=>passo(+b.dataset.volta));
+
+$('#cnpj').addEventListener('input',e=>{const d=dig(e.target.value).slice(0,14);let v=d;if(d.length>2)v=d.slice(0,2)+'.'+d.slice(2);if(d.length>5)v=v.slice(0,6)+'.'+d.slice(5);if(d.length>8)v=v.slice(0,10)+'/'+d.slice(8);if(d.length>12)v=v.slice(0,15)+'-'+d.slice(12);e.target.value=v;EMP=null;$('#emp').innerHTML='';$('#manual').classList.add('hide')});
+
+async function consulta(c){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),12000);
+ try{const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+c,{signal:ac.signal});clearTimeout(t);if(r.status===404)return{erro:'nao-encontrado'};if(!r.ok)return{erro:'falha'};return await r.json()}catch(e){clearTimeout(t);return{erro:'falha'}}}
+
+$('#b1').onclick=async()=>{const c=dig($('#cnpj').value);$('#e1').textContent='';
+ if(!$('#manual').classList.contains('hide')){if(!$('#m-razao').value.trim()||!$('#m-ab').value){$('#e1').textContent='Preencha o nome da empresa e o mês de abertura.';return}
+  EMP={manual:true,razao_social:$('#m-razao').value.trim(),data_inicio_atividade:$('#m-ab').value+'-01',opcao_pelo_mei:null};passo(2);return}
+ if(!cnpjOk(c)){$('#e1').textContent='CNPJ inválido. Confira os números.';return}
+ if(EMP&&EMP.cnpj===c){passo(2);return}
+ const b=$('#b1');b.disabled=true;b.textContent='Consultando a Receita…';
+ const d=await consulta(c);b.disabled=false;b.textContent='Continuar';
+ if(d.erro==='nao-encontrado'){$('#e1').textContent='Não encontramos esse CNPJ na base pública. Confira os números.';return}
+ if(d.erro){$('#e1').textContent='A consulta pública está fora do ar agora. Preencha os dados abaixo para continuar.';$('#manual').classList.remove('hide');return}
+ EMP=Object.assign({cnpj:c},d);
+ const mei=EMP.opcao_pelo_mei===true;
+ $('#emp').innerHTML=`<div class="emp"><b>${esc(EMP.razao_social)}</b>${esc(EMP.municipio||'')}${EMP.uf?' - '+esc(EMP.uf):''} · aberta em ${esc(dBr(EMP.data_inicio_atividade))}<br>Situação: ${esc(EMP.descricao_situacao_cadastral||'—')} · ${mei?'<span class="ok">optante pelo MEI</span>':'<span class="bad">não consta como MEI</span>'}</div>`;
+ b.textContent='Está certo, continuar';
+};
+
+$('#b2').onclick=()=>{const at=document.querySelector('[name=ativ]:checked'),em=document.querySelector('[name=emp]:checked'),nf=document.querySelector('[name=nf]:checked');
+ const f=parseFloat(($('#fat').value||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));
+ if(!at||!em||!nf||!(f>=0)){$('#e2').textContent='Responda todas as perguntas. No faturamento, coloque 0 se ainda não faturou.';return}
+ $('#e2').textContent='';passo(3)};
+
+function calc(){const ativ=document.querySelector('[name=ativ]:checked').value,empg=document.querySelector('[name=emp]:checked').value,nf=document.querySelector('[name=nf]:checked').value;
+ const fat=parseFloat(($('#fat').value||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'))||0;
+ const ab=String(EMP.data_inicio_atividade||ANO+'-01-01');const ay=+ab.slice(0,4),am=+ab.slice(5,7)||1;
+ const ini=ay<ANO?1:ay===ANO?am:13;const meses=Math.max(0,12-ini+1);
+ const L=reg(ANO).lim/12*meses;const decorr=Math.max(1,MH-ini);
+ const proj=meses?fat/Math.min(decorr,meses)*meses:fat;const p=L?fat/L:0,pp=L?proj/L:0;
+ const st=p>1.2?'exc':p>1?'exc20':(p>=.8||pp>1)?'atencao':'ok';
+ const das=reg(ANO).sm*.05+(ativ!=='servico'?1:0)+(ativ!=='comercio'?5:0);
+ const mei=EMP.opcao_pelo_mei;const exclMei=EMP.data_exclusao_do_mei;const sit=(EMP.descricao_situacao_cadastral||'').toUpperCase();
+ const pts=[];
+ if(mei===false)pts.push(exclMei?`Este CNPJ foi desenquadrado do MEI em ${dBr(exclMei)}. Hoje ele recolhe como microempresa, com outras obrigações.`:'Este CNPJ não consta como optante pelo MEI na base pública.');
+ if(sit&&sit!=='ATIVA')pts.push(`A situação cadastral está "${EMP.descricao_situacao_cadastral}". Um CNPJ que não está ativo precisa ser regularizado.`);
+ if(st==='exc')pts.push(`O faturamento informado passa de 120% do limite. O desenquadramento tem efeito retroativo a 1º de janeiro de ${ANO} (ou à data de abertura), e os impostos do ano são recalculados como microempresa.`);
+ else if(st==='exc20')pts.push(`O faturamento informado passou do limite em até 20%. É preciso comunicar o desenquadramento até o último dia útil do mês seguinte ao excesso. A partir de 1º de janeiro de ${ANO+1}, a empresa deixa de ser MEI e paga um DAS sobre o excesso.`);
+ else if(st==='atencao')pts.push(`No ritmo atual, a projeção é de ${brl(proj)} até dezembro, ${pct(pp)} do limite. Vale planejar o restante do ano para não estourar.`);
+ if(empg==='sim')pts.push('Com funcionário, o MEI precisa recolher FGTS e INSS do empregado e prestar informações no eSocial todo mês.');
+ if(nf==='nunca')pts.push('Quem vende ou presta serviço para outra empresa é obrigado a emitir nota fiscal. A falta de nota também esconde o seu faturamento real, o que é arriscado perto do limite.');
+ else if(nf==='as-vezes')pts.push('A emissão de nota só de vez em quando dificulta comprovar renda e controlar o limite. O ideal é registrar tudo, com nota ou no relatório mensal de receitas.');
+ pts.push(`Confira se há DAS em aberto no PGMEI. MEI com débitos pode ser excluído do Simples Nacional, e a nova LC 238/2026 prevê perdão de dívidas para quem pagar em dia as contribuições dos seis meses seguintes a 1º de janeiro de 2027.`);
+ return{ativ,empg,nf,fat,ini,meses,L,proj,p,pp,st,das,mei,exclMei,pts,ab}}
+
+const ROT={ok:['Dentro do limite','ok'],atencao:['Atenção ao limite','warn'],exc20:['Acima do limite (até 20%)','bad'],exc:['Acima do limite (mais de 20%)','bad']};
+
+$('#b3').onclick=async()=>{const nome=$('#nome').value.trim(),wa=dig($('#wa').value),mail=$('#mail').value.trim();
+ if(nome.length<2||wa.length<10||!/^\S+@\S+\.\S+$/.test(mail)){$('#e3').textContent='Preencha nome, WhatsApp com DDD e um e-mail válido.';return}
+ if(!$('#lgpd').checked){$('#e3').textContent='Para gerar o diagnóstico, marque a autorização de uso dos dados.';return}
+ $('#e3').textContent='';const R=calc();
+ const lead={site:$('#site').value,nome,whatsapp:wa,email:mail,cnpj:fmtCnpj(EMP.cnpj||dig($('#cnpj').value)),razao:EMP.razao_social||'',
+  situacao:(R.mei===false?'Fora do MEI':'MEI')+' · '+ROT[R.st][0],faturamento:String(R.fat),pct:pct(R.p),consentimento:true,versao:VERSAO};
+ if(CFG.SHEETS_URL)try{fetch(CFG.SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)})}catch(e){}
+ mostra(R,nome)};
+
+function waLink(){if(!CFG.WHATSAPP)return'';const t=`Olá! Fiz o Diagnóstico MEI (CNPJ ${fmtCnpj(EMP.cnpj||'')}) e quero conversar sobre o resultado.`;return'https://wa.me/'+dig(CFG.WHATSAPP)+'?text='+encodeURIComponent(t)}
+
+function mostra(R,nome){$('#f').classList.add('hide');const r=$('#res');r.classList.remove('hide');const [rot,cl]=ROT[R.st];const w=Math.min(100,R.p/1.5*100);
+ r.innerHTML=`<h2>${esc(nome.split(' ')[0])}, aqui está o seu diagnóstico</h2>
+ <p class="emp"><b>${esc(EMP.razao_social||'Sua empresa')}</b>CNPJ ${esc(fmtCnpj(EMP.cnpj||''))}</p>
+ <p style="margin-top:18px"><span class="badge ${cl}">${rot}</span></p>
+ <div class="meter"><span style="width:${w}%;background:var(--${cl==='ok'?'ok':cl==='warn'?'warn':'bad'})"></span><i style="position:absolute;left:66.67%;top:0;bottom:0;border-left:2px solid #0e1f36;opacity:.4"></i></div>
+ <div class="lim"><span>Faturado: ${brl(R.fat)} (${pct(R.p)})</span><span>Limite ${ANO}: ${brl(R.L)}</span></div>
+ <h3 style="margin-top:22px">Pontos de atenção</h3><ul class="pts j">${R.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <p class="j" style="margin-top:14px">O PDF traz também o valor do seu DAS (${brl(R.das)} por mês em ${ANO}), o prazo da declaração anual e o que muda com o novo teto de 2027.</p>
+ <button type="button" id="pdf">Baixar meu diagnóstico em PDF</button>
+ ${waLink()?`<button type="button" class="wa" id="zap">Falar com um contador no WhatsApp</button>`:''}`;
+ $('#pdf').onclick=()=>gerarPDF(R,nome);
+ $('#zap')?.addEventListener('click',()=>{location.href=waLink()});
+ r.scrollIntoView({behavior:'smooth'})}
+
+// ---------- PDF timbrado ----------
+function gerarPDF(R,nome){const {jsPDF}=window.jspdf||{};if(!jsPDF){alert('Não foi possível gerar o PDF agora. Tente de novo em instantes.');return}
+ const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=20,TW=W-2*M;let y=0;
+ const NAVY=[26,58,107],GOLD=[176,141,60],INK=[14,31,54],MUTE=[90,106,128];
+ const topo=()=>{doc.setFillColor(...NAVY);doc.rect(0,0,W,26,'F');doc.setFont('times','bold');doc.setFontSize(17);doc.setTextColor(255,255,255);doc.text('Everton Sousa',M,15);
+  const w=doc.getTextWidth('Everton Sousa ');doc.setTextColor(...GOLD);doc.text('Contabilidade',M+w,15);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(220,228,240);doc.text([CFG.CRC||'',CFG.CIDADE||''].filter(Boolean).join('  |  '),W-M,15,{align:'right'});
+  doc.setDrawColor(...GOLD);doc.setLineWidth(.8);doc.line(0,26,W,26);y=38};
+ const ver=n=>{if(y+n>272){doc.addPage();topo()}};
+ const tit=t=>{ver(16);doc.setFont('times','bold');doc.setFontSize(14);doc.setTextColor(...NAVY);doc.text(t,M,y);y+=2;doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.line(M,y,M+18,y);y+=6};
+ const par=(t,o={})=>{const f=()=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10.5);doc.setTextColor(...(o.c||INK))};f();const ls=doc.splitTextToSize(t,TW-(o.ind||0));const h=ls.length*(o.s||10.5)*.42+2;ver(h);f();
+  doc.text(t,M+(o.ind||0),y,{align:o.left?'left':'justify',maxWidth:TW-(o.ind||0)});y+=h};
+ const lin=(a,b)=>{ver(7);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUTE);doc.text(a,M,y);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.text(String(b||'-'),M+52,y,{maxWidth:TW-52});y+=6.2};
+ topo();
+ doc.setFont('times','bold');doc.setFontSize(24);doc.setTextColor(...INK);doc.text('Diagnóstico MEI',M,y+4);y+=11;
+ doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUTE);doc.text(`Preparado para ${nome} em ${hoje.toLocaleDateString('pt-BR')}`,M,y);y+=10;
+
+ tit('1. Dados da empresa');
+ lin('Empresa',EMP.razao_social);lin('CNPJ',fmtCnpj(EMP.cnpj||''));lin('Abertura',dBr(EMP.data_inicio_atividade));
+ if(!EMP.manual){lin('Situação cadastral',EMP.descricao_situacao_cadastral);lin('Município',[EMP.municipio,EMP.uf].filter(Boolean).join(' - '));
+  lin('Atividade principal',EMP.cnae_fiscal_descricao?String(EMP.cnae_fiscal_descricao).slice(0,70):'');
+  lin('MEI',R.mei?`Optante desde ${dBr(EMP.data_opcao_pelo_mei)||'-'}`:R.exclMei?`Desenquadrado em ${dBr(R.exclMei)}`:'Não consta como optante')}
+ else lin('Fonte','Dados informados (consulta pública indisponível)');
+ y+=3;
+
+ tit(`2. Limite de faturamento em ${ANO}`);
+ const [rot]=ROT[R.st];const cor=R.st==='ok'?[31,111,99]:R.st==='atencao'?[138,106,18]:[178,58,58];
+ ver(24);doc.setFillColor(230,235,243);doc.roundedRect(M,y,TW,6,3,3,'F');doc.setFillColor(...cor);doc.roundedRect(M,y,Math.max(4,TW*Math.min(1,R.p/1.5)),6,3,3,'F');
+ doc.setDrawColor(...INK);doc.setLineWidth(.3);doc.line(M+TW/1.5,y-1.5,M+TW/1.5,y+7.5);doc.setFontSize(8);doc.setTextColor(...MUTE);doc.text('100% do limite',M+TW/1.5,y+11,{align:'center'});y+=17;
+ par(`Situação: ${rot}. Você informou ${brl(R.fat)} faturados em ${ANO}, o que corresponde a ${pct(R.p)} do seu limite de ${brl(R.L)}${R.meses<12?` (proporcional: R$ 6.750,00 por mês de atividade, de ${MES[R.ini-1]} a dezembro)`:''}. Mantido o ritmo, a projeção até dezembro é de ${brl(R.proj)}.`);
+ y+=2;
+
+ tit('3. Pontos de atenção');
+ R.pts.forEach(t=>{ver(12);doc.setFillColor(...GOLD);doc.circle(M+1.5,y-1.3,1,'F');par(t,{ind:6})});y+=2;
+
+ tit('4. Seus compromissos do ano');
+ par(`DAS mensal em ${ANO}: ${brl(R.das)}, com vencimento no dia 20 de cada mês. O valor é 5% do salário mínimo de ${brl(reg(ANO).sm)} para o INSS${R.ativ!=='servico'?', mais R$ 1,00 de ICMS':''}${R.ativ!=='comercio'?', mais R$ 5,00 de ISS':''}.`);
+ par(`Declaração anual (DASN-SIMEI) de ${ANO}: entregar até 31 de maio de ${ANO+1}, informando todo o faturamento do ano. A entrega fora do prazo gera multa mínima de R$ 50,00.`);
+ par('Relatório mensal de receitas: preencha todo mês, com ou sem nota fiscal. Ele é a base da declaração anual e o seu controle do limite.');
+ y+=2;
+
+ tit('5. O que muda em 2027 e 2028');
+ par(`A Lei Complementar 238/2026 aumenta o teto do MEI para R$ 110.000,00 em 2027 e R$ 140.000,00 em 2028, e permite até dois empregados. Atenção: o novo teto não vale para ${ANO}. Quem passar de R$ 81.000,00 este ano continua sujeito às regras de desenquadramento atuais.`);
+ if(R.proj>reg(ANO+1).lim*.8&&R.mei!==false)par(`Pela sua projeção, mesmo com o teto maior de ${ANO+1} você ficaria perto do limite. Vale avaliar desde já se o MEI ainda é o melhor regime, comparando Simples Nacional, Lucro Presumido e Lucro Real.`);
+ y+=2;
+
+ // CTA
+ ver(46);doc.setFillColor(...NAVY);doc.roundedRect(M,y,TW,40,4,4,'F');doc.setTextColor(255,255,255);doc.setFont('times','bold');doc.setFontSize(15);doc.text('Quer ajuda para resolver estes pontos?',M+8,y+11);
+ doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(doc.splitTextToSize('Converse com a nossa equipe: revisamos o seu MEI, organizamos as pendências e mostramos o melhor caminho para o seu negócio crescer sem susto.',TW-16),M+8,y+19);
+ if(CFG.WHATSAPP){const n=dig(CFG.WHATSAPP);const vis=n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3');doc.setTextColor(...GOLD);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.textWithLink('WhatsApp: '+vis+'  (toque para conversar)',M+8,y+33,{url:waLink()})}
+ y+=48;
+ // rodapé em todas as páginas
+ const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...MUTE);
+  doc.text(doc.splitTextToSize(`Diagnóstico informativo baseado em dados públicos da Receita Federal (via BrasilAPI) e nas respostas do contribuinte; não substitui a análise individual de um contador. ${CFG.ESCRITORIO||''} - ${CFG.RESPONSAVEL||''} - ${CFG.CRC||''}. Diagnóstico MEI v${VERSAO} - página ${i} de ${N}.`,TW),M,284)}
+ doc.save('Diagnostico-MEI-'+dig(EMP.cnpj||'')+'.pdf')}
+}
+</script>
+</body>
+</html>
